@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Bibliothèque</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker enregistré !"))
+    .catch(err => console.log("Erreur SW : ", err));
+}
+</script>
+
+<body>
+    <!--Ajouter un livre-->
+    <div>
+        <h3>Ajouter un livre</h3>
+        <input id="titleInput" type="text" placeholder="Titre">
+        <input id="authorInput" type="text" placeholder="Auteur">
+        <select id="categoryInput">
+            <option value="Roman">Roman</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="Manga">Manga</option>
+            <option value="BD">BD</option>
+            <option value="SF">Science-Fiction</option>
+        </select>
+        <button id="addBtn">Ajouter</button>
+    </div>
+
+    <hr>
+
+    <!--Barre de Recherche-->
+    <div>
+        <h3>Rechercher</h3>
+        <input id="searchInput" type="text" placeholder="Rechercher un livre">
+    </div>
+
+    <hr>
+
+    <!--Liste de livres-->
+    <h3>Livres</h3>
+    <div id="booksList"></div>
+
+    
+
+
+    <script src="script.js"></script>
+</body>
+</html>
